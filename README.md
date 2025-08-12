@@ -27,16 +27,34 @@ Python library for controlling WS281x LEDs (WS2812, SK6812, etc.) on Raspberry P
 ## Hardware Requirements
 
 - Raspberry Pi (any model with GPIO pins)
-- WS281x-compatible LED strip (WS2812, SK6812, etc.)
-- 5V power supply for LEDs (LEDs can draw significant current)
+- WS281x-compatible LED strip (WS2812, SK6812, WS2815, etc.)
+- Appropriate power supply for your LED strip:
+  - 5V for WS2812/SK6812 strips
+  - 12V for WS2815 strips
+  - 24V for some commercial/architectural strips
 - Level shifter recommended (RPi GPIO is 3.3V, WS281x expects 5V signals)
+  - Consider the [Adafruit Pixel Shifter](https://www.adafruit.com/product/6066) for reliable level conversion
 - Appropriate wiring and connectors
+- Voltmeter for troubleshooting power issues
+
+### ⚠️ SAFETY WARNING
+**IMPORTANT:** Incorrect wiring can permanently damage your Raspberry Pi, LED strips, and power supplies. Always double-check connections before powering on. You are working with these components at your own risk. Common mistakes include:
+- Reversing polarity (+ and -)
+- Connecting wrong voltage levels (e.g., 12V to 5V strips)
+- Inadequate grounding between components
+- Insufficient wire gauge for current draw
 
 ### Power Considerations
 - Each LED can draw up to 60mA at full white brightness
-- Calculate power requirements: `num_leds * 60mA * 5V`
+- Calculate power requirements: `num_leds * 60mA * voltage`
 - Use external power supply for strips with many LEDs
 - Connect LED ground to Raspberry Pi ground
+- **Most LED strip problems are power-related:**
+  - Inadequate power supplies cause dimming, color shifts, or flickering
+  - Long strips need power injection at multiple points (every 50-100 LEDs)
+  - Voltage drop along strips causes color/brightness issues at the end
+  - Strips may crash or freeze when underpowered - power cycle to reset
+  - Use a voltmeter to verify voltage at various points along the strip
 
 ## Installation
 
